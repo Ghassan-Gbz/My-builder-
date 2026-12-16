@@ -1,11 +1,11 @@
 
-
 name: Build TestPro Android APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get source code
+      - name: Checkout source code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -29,8 +29,23 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Locate Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)
+          if [ -z "$SDKMANAGER" ]; then
+            echo "Android SDK manager not found"
+            exit 1
+          fi
+          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$SDKMANAGER" --licenses || true
+          "$SDKMANAGER" --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
 
       - name: Install project dependencies
         run: npm ci
@@ -38,7 +53,7 @@ jobs:
       - name: Install Capacitor
         run: npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
 
-      - name: Build TestPro web app
+      - name: Build web application
         run: npm run build
 
       - name: Create Android project
@@ -47,7 +62,7 @@ jobs:
       - name: Sync Android project
         run: npx cap sync android
 
-      - name: Compile APK
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
