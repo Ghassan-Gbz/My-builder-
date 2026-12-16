@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+/* =========================================================
+   TestPro Design System — Offline Native-Grade Themes
+   No external fonts or network assets required.
+   ========================================================= */
+
+:root,
+:root[data-theme="obsidian"] {
+  --bg-canvas: #0b0f16;
+  --bg-canvas-alpha: rgba(11, 15, 22, 0.92);
+  --bg-surface: #121822;
+  --bg-surface-alpha: rgba(18, 24, 34, 0.96);
+  --bg-elevated: #19212e;
+  --bg-input: #0e131c;
+  --bg-hover: #1f2938;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #9fb0c6;
+  --text-muted: #6e8098;
+
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-text: #60a5fa;
+  --accent-contrast: #ffffff;
+  --accent-gold: #e2a93b;
+  --accent-gold-soft: rgba(226, 169, 59, 0.14);
+
+  --hero-grad-from: #132036;
+  --hero-grad-to: #0f1623;
+
+  --status-pass: #22c55e;
+  --status-pass-bg: rgba(34, 197, 94, 0.14);
+  --status-pass-border: rgba(34, 197, 94, 0.32);
+
+  --status-fail: #f43f5e;
+  --status-fail-bg: rgba(244, 63, 94, 0.14);
+  --status-fail-border: rgba(244, 63, 94, 0.32);
+
+  --status-absent: #f59e0b;
+  --status-absent-bg: rgba(245, 158, 11, 0.14);
+  --status-absent-border: rgba(245, 158, 11, 0.32);
+
+  --status-notgiven: #94a3b8;
+  --status-notgiven-bg: rgba(148, 163, 184, 0.14);
+  --status-notgiven-border: rgba(148, 163, 184, 0.28);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="emerald"] {
+  --bg-canvas: #09110e;
+  --bg-canvas-alpha: rgba(9, 17, 14, 0.92);
+  --bg-surface: #101b17;
+  --bg-surface-alpha: rgba(16, 27, 23, 0.96);
+  --bg-elevated: #172620;
+  --bg-input: #0c1512;
+  --bg-hover: #1d3028;
+  --border-subtle: rgba(134, 179, 160, 0.15);
+  --border-strong: rgba(134, 179, 160, 0.3);
+
+  --text-primary: #eef6f2;
+  --text-secondary: #9cb8ac;
+  --text-muted: #6b887c;
+
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.15);
+  --accent-text: #34d399;
+  --accent-contrast: #032016;
+  --accent-gold: #e0a938;
+  --accent-gold-soft: rgba(224, 169, 56, 0.15);
+
+  --hero-grad-from: #112a21;
+  --hero-grad-to: #0d1814;
+
+  --status-pass: #22c55e;
+  --status-pass-bg: rgba(34, 197, 94, 0.15);
+  --status-pass-border: rgba(34, 197, 94, 0.35);
+
+  --status-fail: #fb7185;
+  --status-fail-bg: rgba(244, 63, 94, 0.16);
+  --status-fail-border: rgba(244, 63, 94, 0.34);
+
+  --status-absent: #fbbf24;
+  --status-absent-bg: rgba(245, 158, 11, 0.16);
+  --status-absent-border: rgba(245, 158, 11, 0.34);
+
+  --status-notgiven: #94a3b8;
+  --status-notgiven-bg: rgba(148, 163, 184, 0.15);
+  --status-notgiven-border: rgba(148, 163, 184, 0.3);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg-canvas: #f2f5f9;
+  --bg-canvas-alpha: rgba(242, 245, 249, 0.94);
+  --bg-surface: #ffffff;
+  --bg-surface-alpha: rgba(255, 255, 255, 0.96);
+  --bg-elevated: #edf1f7;
+  --bg-input: #f8fafc;
+  --bg-hover: #e4eaf3;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.22);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: rgba(29, 78, 216, 0.1);
+  --accent-text: #1d4ed8;
+  --accent-contrast: #ffffff;
+  --accent-gold: #b47b14;
+  --accent-gold-soft: rgba(180, 123, 20, 0.12);
+
+  --hero-grad-from: #e6eefc;
+  --hero-grad-to: #ffffff;
+
+  --status-pass: #15803d;
+  --status-pass-bg: rgba(21, 128, 61, 0.12);
+  --status-pass-border: rgba(21, 128, 61, 0.3);
+
+  --status-fail: #be123c;
+  --status-fail-bg: rgba(190, 18, 60, 0.11);
+  --status-fail-border: rgba(190, 18, 60, 0.28);
+
+  --status-absent: #b45309;
+  --status-absent-bg: rgba(180, 83, 9, 0.12);
+  --status-absent-border: rgba(180, 83, 9, 0.3);
+
+  --status-notgiven: #475569;
+  --status-notgiven-bg: rgba(71, 85, 105, 0.12);
+  --status-notgiven-border: rgba(71, 85, 105, 0.26);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Roboto", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Noto Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+.font-mono-report {
+  font-family: "Roboto Mono", "SF Mono", "JetBrains Mono", ui-monospace,
+    SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe-area utilities for Android gesture bars & notches */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.px-safe {
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/* Reusable semantic surfaces & controls */
+.tp-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+}
+
+.tp-card-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.875rem;
+}
+
+.tp-hero-card {
+  background: linear-gradient(135deg, var(--hero-grad-from) 0%, var(--hero-grad-to) 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: 1.25rem;
+}
+
+.tp-input {
+  width: 100%;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.tp-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.tp-input::placeholder {
+  color: var(--text-muted);
+}
+
+.tp-input:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.tp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  border-radius: 0.75rem;
+  padding: 0.65rem 1rem;
+  min-height: 42px;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+  user-select: none;
+  border: 1px solid transparent;
+}
+
+.tp-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.tp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tp-btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.tp-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.tp-btn-secondary {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.tp-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+}
+
+.tp-btn-ghost {
+  background-color: transparent;
+  color: var(--text-secondary);
+}
+.tp-btn-ghost:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.tp-btn-danger {
+  background-color: var(--status-fail-bg);
+  color: var(--status-fail);
+  border-color: var(--status-fail-border);
+}
+.tp-btn-danger:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* Remove ugly number input spinners on marks entry */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Smooth lightweight animations (60fps GPU-friendly) */
+@keyframes tpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tpModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes tpProgressBar {
+  0% {
+    transform: scaleX(0.08);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-screen {
+  animation: tpFadeIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal {
+  animation: tpModalIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-splash-bar {
+  transform-origin: left center;
+  animation: tpProgressBar 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-screen,
+  .animate-modal,
+  .animate-splash-bar {
+    animation: none !important;
+  }
+  .tp-btn,
+  .tp-input {
+    transition: none !important;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Hide scrollbar utility for horizontal pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
